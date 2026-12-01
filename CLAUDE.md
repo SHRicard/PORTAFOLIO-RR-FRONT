@@ -35,3 +35,11 @@
 
 ## Estilo de respuesta
 - Breve. Sin explicar lo básico. Solo el código y lo necesario.
+
+## TypeScript obligatorio
+- Este repo es 100% TypeScript. NUNCA crees archivos .js, .jsx, .mjs ni .cjs.
+- Usá siempre .ts para lógica y .tsx para componentes.
+- Archivos de configuración: preferí la versión .ts (ej: app.config.ts, metro.config.ts) si la herramienta lo soporta.
+- Única excepción: eslint.config.js ya existente. No lo conviertas ni lo dupliques.
+- Si una herramienta exige un archivo .js sí o sí, preguntame antes de crearlo.
+- Nada de `any`: tipá todo. Si no sabés el tipo, preguntá.

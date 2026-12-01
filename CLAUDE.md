@@ -43,3 +43,14 @@
 - Única excepción: eslint.config.js ya existente. No lo conviertas ni lo dupliques.
 - Si una herramienta exige un archivo .js sí o sí, preguntame antes de crearlo.
 - Nada de `any`: tipá todo. Si no sabés el tipo, preguntá.
+
+## Colores
+- Usar StyleSheet de React Native. NO usar Tailwind, NativeWind ni librerías de estilos.
+- Cada template tiene sus colores en themes/<nombre>/colors.ts, exclusivos de ese template.
+- Nunca escribir colores hex sueltos en componentes: siempre importarlos desde colors.ts del propio template.
+
+## Estado y peticiones
+- Estado global: Redux Toolkit (createSlice). NO usar Zustand, Context para estado global ni otras librerías.
+- Peticiones al servidor: RTK Query (createApi). NO usar axios, fetch suelto ni React Query.
+- Usar hooks tipados: useAppDispatch y useAppSelector (nunca useDispatch/useSelector directos).
+- Estructura: src/store/ (store.ts, hooks.ts) y src/features/<nombre>/ (slice y api de cada feature).

@@ -1,18 +1,32 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+import { Stack } from 'expo-router';
+import { useState } from 'react';
+import { Platform, StyleSheet } from 'react-native';
+import { Provider } from 'react-redux';
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
+import { IntroSplash } from '@/admin/components/intro-splash';
+import { colors } from '@/admin/theme/colors';
+import { store } from '@/store/store';
 
-SplashScreen.preventAutoHideAsync();
+const isNative = Platform.OS !== 'web';
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+export default function RootLayout() {
+  const [showIntro, setShowIntro] = useState(isNative);
+
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <Provider store={store}>
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          contentStyle: isNative ? styles.adminContent : undefined,
+        }}
+      />
+      {showIntro && <IntroSplash onFinish={() => setShowIntro(false)} />}
+    </Provider>
   );
 }
+
+const styles = StyleSheet.create({
+  adminContent: {
+    backgroundColor: colors.background,
+  },
+});

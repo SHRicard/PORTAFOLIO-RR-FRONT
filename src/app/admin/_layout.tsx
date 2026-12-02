@@ -1,0 +1,48 @@
+import { useFonts } from 'expo-font';
+import { Redirect, Stack } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+import { Platform, StyleSheet } from 'react-native';
+
+import { colors } from '@/admin/theme/colors';
+import { fontSources } from '@/admin/theme/fonts';
+import { useAppLock } from '@/features/auth/use-app-lock';
+import { useSessionBootstrap } from '@/features/auth/use-session-bootstrap';
+import { useAppSelector } from '@/store/hooks';
+
+// El panel admin es solo para el celular.
+export default function AdminLayout() {
+  if (Platform.OS === 'web') return <Redirect href="/" />;
+  return <AdminStack />;
+}
+
+function AdminStack() {
+  const status = useAppSelector((state) => state.auth.status);
+  const [fontsLoaded] = useFonts(fontSources);
+  useSessionBootstrap();
+  useAppLock();
+
+  if (!fontsLoaded || status === 'checking') return null;
+
+  return (
+    <>
+      <StatusBar style="light" />
+      <Stack screenOptions={{ headerShown: false, animation: 'none', contentStyle: styles.content }}>
+        <Stack.Protected guard={status === 'signedOut'}>
+          <Stack.Screen name="login" />
+        </Stack.Protected>
+        <Stack.Protected guard={status === 'enrolling' || status === 'locked'}>
+          <Stack.Screen name="unlock" />
+        </Stack.Protected>
+        <Stack.Protected guard={status === 'unlocked'}>
+          <Stack.Screen name="(tabs)" />
+        </Stack.Protected>
+      </Stack>
+    </>
+  );
+}
+
+const styles = StyleSheet.create({
+  content: {
+    backgroundColor: colors.background,
+  },
+});

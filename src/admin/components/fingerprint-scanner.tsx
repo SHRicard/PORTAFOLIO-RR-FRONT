@@ -12,10 +12,7 @@ import Animated, {
 
 import { colors } from '@/admin/theme/colors';
 
-const SIZE = 160;
-const CORNER = 22;
 const SCAN_FROM = 8;
-const SCAN_TO = SIZE - 10;
 const SCAN_MS = 1600;
 
 type Props = {
@@ -23,20 +20,34 @@ type Props = {
   scanning: boolean;
   onPress: () => void;
   disabled?: boolean;
+  /** Lado del marco en px. */
+  size?: number;
+  /** Color de las esquinas y la línea de escaneo. */
+  color?: string;
 };
 
-export function FingerprintScanner({ scanning, onPress, disabled = false }: Props) {
+export function FingerprintScanner({
+  scanning,
+  onPress,
+  disabled = false,
+  size = 160,
+  color = colors.accent,
+}: Props) {
   const scanY = useSharedValue(SCAN_FROM);
+  const scanTo = size - 10;
+  const corner = Math.round(size * 0.14);
 
   useEffect(() => {
     if (scanning) {
       scanY.set(
-        withRepeat(withTiming(SCAN_TO, { duration: SCAN_MS, easing: Easing.inOut(Easing.ease) }), -1, true),
+        withRepeat(withTiming(scanTo, { duration: SCAN_MS, easing: Easing.inOut(Easing.ease) }), -1, true),
       );
     } else {
       cancelAnimation(scanY);
     }
-  }, [scanning, scanY]);
+  }, [scanning, scanY, scanTo]);
+
+  const cornerStyle = { width: corner, height: corner, borderColor: color };
 
   const scanStyle = useAnimatedStyle(() => ({ transform: [{ translateY: scanY.get() }] }));
 
@@ -46,29 +57,24 @@ export function FingerprintScanner({ scanning, onPress, disabled = false }: Prop
       disabled={disabled}
       accessibilityRole="button"
       accessibilityLabel="Reintentar huella"
-      style={styles.frame}>
-      <View style={[styles.corner, styles.topLeft]} />
-      <View style={[styles.corner, styles.topRight]} />
-      <View style={[styles.corner, styles.bottomLeft]} />
-      <View style={[styles.corner, styles.bottomRight]} />
-      {scanning ? <Animated.View style={[styles.scanLine, scanStyle]} /> : null}
-      <FingerprintPattern size={84} color={colors.text} strokeWidth={1.3} />
+      style={[styles.frame, { width: size, height: size }]}>
+      <View style={[styles.corner, cornerStyle, styles.topLeft]} />
+      <View style={[styles.corner, cornerStyle, styles.topRight]} />
+      <View style={[styles.corner, cornerStyle, styles.bottomLeft]} />
+      <View style={[styles.corner, cornerStyle, styles.bottomRight]} />
+      {scanning ? <Animated.View style={[styles.scanLine, { backgroundColor: color }, scanStyle]} /> : null}
+      <FingerprintPattern size={Math.round(size * 0.52)} color={colors.text} strokeWidth={1.3} />
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   frame: {
-    width: SIZE,
-    height: SIZE,
     alignItems: 'center',
     justifyContent: 'center',
   },
   corner: {
     position: 'absolute',
-    width: CORNER,
-    height: CORNER,
-    borderColor: colors.accent,
   },
   topLeft: { top: 0, left: 0, borderTopWidth: 2, borderLeftWidth: 2 },
   topRight: { top: 0, right: 0, borderTopWidth: 2, borderRightWidth: 2 },
@@ -80,7 +86,6 @@ const styles = StyleSheet.create({
     left: 14,
     right: 14,
     height: 2,
-    backgroundColor: colors.accent,
     opacity: 0.7,
   },
 });

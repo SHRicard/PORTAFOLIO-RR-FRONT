@@ -38,6 +38,35 @@ check_node() {
 }
 
 run_android() {
+  export ANDROID_HOME="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Android/Sdk}}"
+  if [[ ! -d "$ANDROID_HOME" ]]; then
+    err "No encuentro el Android SDK en $ANDROID_HOME."
+    warn "Instalalo con Android Studio o exportá ANDROID_HOME."
+    exit 1
+  fi
+  export PATH="$ANDROID_HOME/platform-tools:$PATH"
+  ok "Android SDK: $ANDROID_HOME"
+
+  # Gradle necesita un JDK (con javac); un JRE no alcanza. Se prefiere 17.
+  if [[ -z "${JAVA_HOME:-}" || ! -x "$JAVA_HOME/bin/javac" ]]; then
+    local jdk
+    JAVA_HOME=""
+    for jdk in /usr/lib/jvm/java-17-openjdk-amd64 /snap/android-studio/current/jbr /usr/lib/jvm/*; do
+      if [[ -x "$jdk/bin/javac" ]]; then
+        JAVA_HOME="$jdk"
+        break
+      fi
+    done
+    if [[ -z "$JAVA_HOME" ]]; then
+      err "No encuentro un JDK con javac."
+      warn "Instalalo con: sudo apt install openjdk-17-jdk"
+      exit 1
+    fi
+  fi
+  export JAVA_HOME
+  export PATH="$JAVA_HOME/bin:$PATH"
+  ok "Java: $JAVA_HOME"
+
   if ! command -v adb >/dev/null 2>&1; then
     err "adb no está instalado."
     warn "Instalalo con: sudo apt install adb"

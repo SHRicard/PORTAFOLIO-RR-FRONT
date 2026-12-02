@@ -35,6 +35,7 @@ function AdminStack() {
         </Stack.Protected>
         <Stack.Protected guard={status === 'unlocked'}>
           <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="logs" />
         </Stack.Protected>
       </Stack>
     </>

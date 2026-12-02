@@ -7,6 +7,19 @@ export const colors = {
   textMuted: '#7A7A7A',
   accent: '#6E9BFF',
 
+  // Logs (timeline, opción 2 + botón rm -rf de la opción 1)
+  logsSurface: '#0D0F14',
+  logsSurfaceActive: '#1A1F2A',
+  logsLine: '#262A33',
+  logsText: '#E6E8EC',
+  logsTextMuted: '#858A94',
+  logsOk: '#6E9BFF',
+  logsOkBorder: '#22314F',
+  logsWarn: '#F0B44C',
+  logsWarnBorder: '#4A3814',
+  logsDanger: '#FF5C5C',
+  logsDangerBorder: '#4F1F1F',
+
   // Logo
   brandWhite: '#FFFFFF',
   brandBlack: '#000000',

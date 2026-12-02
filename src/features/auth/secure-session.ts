@@ -25,9 +25,12 @@ export async function storeSession(token: string): Promise<void> {
   await SecureStore.setItemAsync(SESSION_FLAG_KEY, '1');
 }
 
-/** Abre el sensor y devuelve el JWT. `null` = no hay sesión o la llave se invalidó. */
-export async function readSession(): Promise<string | null> {
-  return SecureStore.getItemAsync(TOKEN_KEY, FINGERPRINT_OPTIONS);
+/**
+ * Abre el sensor y devuelve el JWT. `null` = no hay sesión o la llave se invalidó.
+ * `prompt` cambia el texto del sensor (ej. para confirmar una acción en vez de entrar).
+ */
+export async function readSession(prompt?: string): Promise<string | null> {
+  return SecureStore.getItemAsync(TOKEN_KEY, prompt ? { ...FINGERPRINT_OPTIONS, authenticationPrompt: prompt } : FINGERPRINT_OPTIONS);
 }
 
 export async function clearSession(): Promise<void> {

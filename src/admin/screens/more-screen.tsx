@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 import { LogOut } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -15,6 +16,7 @@ const SECTIONS = ['experiencia', 'perfil', 'estudios', 'archivos', 'logs'] as co
 export function MoreScreen() {
   const insets = useSafeAreaInsets();
   const dispatch = useAppDispatch();
+  const router = useRouter();
 
   const handleSignOut = async () => {
     await clearSession().catch(() => undefined);
@@ -27,7 +29,11 @@ export function MoreScreen() {
 
       <View style={styles.list}>
         {SECTIONS.map((section) => (
-          <MenuRow key={section} label={section} />
+          <MenuRow
+            key={section}
+            label={section}
+            onPress={section === 'logs' ? () => router.push('/admin/logs') : undefined}
+          />
         ))}
       </View>
 

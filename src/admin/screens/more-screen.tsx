@@ -13,6 +13,12 @@ import { useAppDispatch } from '@/store/hooks';
 /** Secciones del back que no entran en la barra. Todavía sin pantalla. */
 const SECTIONS = ['experiencia', 'perfil', 'estudios', 'archivos', 'logs'] as const;
 
+/** Las secciones que ya tienen pantalla. */
+const ROUTES: Partial<Record<(typeof SECTIONS)[number], '/admin/experiencia' | '/admin/logs'>> = {
+  experiencia: '/admin/experiencia',
+  logs: '/admin/logs',
+};
+
 export function MoreScreen() {
   const insets = useSafeAreaInsets();
   const dispatch = useAppDispatch();
@@ -28,13 +34,10 @@ export function MoreScreen() {
       <ScreenHeader section="mas" />
 
       <View style={styles.list}>
-        {SECTIONS.map((section) => (
-          <MenuRow
-            key={section}
-            label={section}
-            onPress={section === 'logs' ? () => router.push('/admin/logs') : undefined}
-          />
-        ))}
+        {SECTIONS.map((section) => {
+          const route = ROUTES[section];
+          return <MenuRow key={section} label={section} onPress={route ? () => router.push(route) : undefined} />;
+        })}
       </View>
 
       <View style={styles.list}>

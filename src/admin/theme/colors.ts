@@ -1,3 +1,9 @@
+/** El único color de acento del panel admin: el azul del logo. */
+const ADMIN_ACCENT = '#6E9BFF';
+/** El único rojo del panel: acciones que borran. */
+const ADMIN_DANGER = '#FF5C5C';
+const ADMIN_DANGER_BORDER = '#4F1F1F';
+
 export const colors = {
   // Terminal (diseño del login, opción 1)
   background: '#000000',
@@ -5,7 +11,7 @@ export const colors = {
   border: '#1F1F1F',
   text: '#EDEDED',
   textMuted: '#7A7A7A',
-  accent: '#6E9BFF',
+  accent: ADMIN_ACCENT,
 
   // Logs (timeline, opción 2 + botón rm -rf de la opción 1)
   logsSurface: '#0D0F14',
@@ -13,12 +19,28 @@ export const colors = {
   logsLine: '#262A33',
   logsText: '#E6E8EC',
   logsTextMuted: '#858A94',
-  logsOk: '#6E9BFF',
+  logsOk: ADMIN_ACCENT,
   logsOkBorder: '#22314F',
   logsWarn: '#F0B44C',
   logsWarnBorder: '#4A3814',
-  logsDanger: '#FF5C5C',
-  logsDangerBorder: '#4F1F1F',
+  logsDanger: ADMIN_DANGER,
+  logsDangerBorder: ADMIN_DANGER_BORDER,
+
+  // Experiencia (credenciales, opción 3, con el acento azul del panel)
+  expBackground: '#0B0C0E',
+  expCard: '#15171B',
+  expCardHidden: '#111215',
+  expBorder: '#24272D',
+  expBorderHidden: '#1E2025',
+  expBorderStrong: '#3A3C42',
+  expStripeHidden: '#2A2C31',
+  expText: '#F2F2F0',
+  expTextSoft: '#C9CACD',
+  expTextMuted: '#8E9096',
+  expTextHidden: '#9C9EA4',
+  expAccent: ADMIN_ACCENT,
+  expDanger: ADMIN_DANGER,
+  expDangerBorder: ADMIN_DANGER_BORDER,
 
   // Logo
   brandWhite: '#FFFFFF',

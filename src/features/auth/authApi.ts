@@ -64,6 +64,40 @@ function hasMessage(value: unknown): value is { message: string } {
   return typeof value === 'object' && value !== null && 'message' in value && typeof value.message === 'string';
 }
 
+function isFieldError(value: unknown): value is { campo: string; mensaje: string } {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'campo' in value &&
+    typeof value.campo === 'string' &&
+    'mensaje' in value &&
+    typeof value.mensaje === 'string'
+  );
+}
+
+/**
+ * `details` de un 400 del back como { campo: mensaje } (ej. { "galeria.1.alt": "Este campo es obligatorio" }).
+ * Si un campo trae varios mensajes, queda el primero. Devuelve null si el error no trae `details`.
+ */
+export function getApiFieldErrors(error: unknown): Record<string, string> | null {
+  if (typeof error !== 'object' || error === null || !('data' in error)) return null;
+  const { data } = error;
+  if (typeof data !== 'object' || data === null || !('details' in data) || !Array.isArray(data.details)) {
+    return null;
+  }
+  const errors: Record<string, string> = {};
+  for (const detail of data.details) {
+    if (isFieldError(detail)) errors[detail.campo] ??= detail.mensaje;
+  }
+  return errors;
+}
+
+/** El `message` del back, si vino (sirve para errores sin `details`, como un 409). */
+export function getApiMessage(error: unknown): string | null {
+  if (typeof error !== 'object' || error === null || !('data' in error)) return null;
+  return hasMessage(error.data) ? error.data.message : null;
+}
+
 /** Mensaje corto para la terminal a partir del error de `unwrap()` (FetchBaseQueryError o SerializedError). */
 export function getApiErrorMessage(error: unknown): string {
   if (typeof error !== 'object' || error === null) return 'error desconocido';

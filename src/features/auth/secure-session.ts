@@ -33,6 +33,21 @@ export async function readSession(prompt?: string): Promise<string | null> {
   return SecureStore.getItemAsync(TOKEN_KEY, prompt ? { ...FINGERPRINT_OPTIONS, authenticationPrompt: prompt } : FINGERPRINT_OPTIONS);
 }
 
+export type FingerprintCheck = 'ok' | 'unavailable' | 'failed';
+
+/**
+ * Pide la huella para confirmar una acción (ej. borrar). Reusa el token guardado:
+ * si el sensor no lo libera (cancelado, huella incorrecta o llave invalidada), no se confirma.
+ */
+export async function confirmWithFingerprint(prompt: string): Promise<FingerprintCheck> {
+  if (!canUseFingerprint()) return 'unavailable';
+  try {
+    return (await readSession(prompt)) ? 'ok' : 'failed';
+  } catch {
+    return 'failed';
+  }
+}
+
 export async function clearSession(): Promise<void> {
   await SecureStore.deleteItemAsync(TOKEN_KEY, FINGERPRINT_OPTIONS);
   await SecureStore.deleteItemAsync(SESSION_FLAG_KEY);

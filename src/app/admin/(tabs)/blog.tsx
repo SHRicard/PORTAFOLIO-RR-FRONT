@@ -1,5 +1,5 @@
-import { SectionScreen } from '@/admin/screens/section-screen';
+import { BlogListScreen } from '@/admin/screens/blog-list-screen';
 
 export default function Blog() {
-  return <SectionScreen section="blog" />;
+  return <BlogListScreen />;
 }

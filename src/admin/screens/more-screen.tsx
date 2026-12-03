@@ -14,8 +14,9 @@ import { useAppDispatch } from '@/store/hooks';
 const SECTIONS = ['experiencia', 'perfil', 'estudios', 'archivos', 'logs'] as const;
 
 /** Las secciones que ya tienen pantalla. */
-const ROUTES: Partial<Record<(typeof SECTIONS)[number], '/admin/experiencia' | '/admin/logs'>> = {
+const ROUTES: Partial<Record<(typeof SECTIONS)[number], '/admin/experiencia' | '/admin/perfil' | '/admin/logs'>> = {
   experiencia: '/admin/experiencia',
+  perfil: '/admin/perfil',
   logs: '/admin/logs',
 };
 

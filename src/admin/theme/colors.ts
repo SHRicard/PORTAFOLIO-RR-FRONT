@@ -12,6 +12,15 @@ export const colors = {
   text: '#EDEDED',
   textMuted: '#7A7A7A',
   accent: ADMIN_ACCENT,
+  danger: ADMIN_DANGER,
+  dangerBorder: ADMIN_DANGER_BORDER,
+
+  // Proyectos (índice, opción 3: sobre la paleta terminal de arriba)
+  projDivider: '#141414',
+  projIndex: '#3A3A3A',
+  projHandle: '#5A5A5A',
+  projTextDim: '#B5B5B5',
+  projAccentBorder: '#23406F',
 
   // Logs (timeline, opción 2 + botón rm -rf de la opción 1)
   logsSurface: '#0D0F14',

@@ -1,5 +1,5 @@
-import { SectionScreen } from '@/admin/screens/section-screen';
+import { ProyectosListScreen } from '@/admin/screens/proyectos-list-screen';
 
 export default function Proyectos() {
-  return <SectionScreen section="proyectos" />;
+  return <ProyectosListScreen />;
 }

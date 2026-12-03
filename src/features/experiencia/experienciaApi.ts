@@ -1,4 +1,4 @@
-import { authApi } from '@/features/auth/authApi';
+import { authApi, getApiFieldErrors, getApiMessage } from '@/features/auth/authApi';
 
 // Tipos de docs/EXPERIENCIA.md (sección 4)
 
@@ -114,36 +114,21 @@ export const {
 
 const FECHAS_INVERTIDAS = 'La fecha de fin no puede ser anterior a la de inicio';
 
-function isFieldError(value: unknown): value is { campo: string; mensaje: string } {
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    'campo' in value &&
-    typeof value.campo === 'string' &&
-    'mensaje' in value &&
-    typeof value.mensaje === 'string'
-  );
-}
-
 /**
  * Convierte el 400 del back en { campo: mensaje } para marcar los inputs.
  * `logros.2` se marca en `logros`. El error de fechas no trae details: va a `hasta`.
  * Devuelve null si no es un error de validación.
  */
 export function formErrorsFrom(error: unknown): Record<string, string> | null {
-  if (typeof error !== 'object' || error === null || !('data' in error)) return null;
-  const { data } = error;
-  if (typeof data !== 'object' || data === null) return null;
-
-  if ('details' in data && Array.isArray(data.details)) {
+  const details = getApiFieldErrors(error);
+  if (details) {
     const errors: Record<string, string> = {};
-    for (const detail of data.details) {
-      if (!isFieldError(detail)) continue;
-      const field = detail.campo.split('.')[0] ?? '';
-      errors[field] ??= detail.mensaje;
+    for (const [campo, mensaje] of Object.entries(details)) {
+      const field = campo.split('.')[0] ?? '';
+      errors[field] ??= mensaje;
     }
     return errors;
   }
-  if ('message' in data && data.message === FECHAS_INVERTIDAS) return { hasta: FECHAS_INVERTIDAS };
+  if (getApiMessage(error) === FECHAS_INVERTIDAS) return { hasta: FECHAS_INVERTIDAS };
   return null;
 }

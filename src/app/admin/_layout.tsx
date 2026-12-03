@@ -38,6 +38,7 @@ function AdminStack() {
         <Stack.Protected guard={status === 'unlocked'}>
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="logs" />
+          <Stack.Screen name="perfil" />
           <Stack.Screen name="experiencia/index" />
           <Stack.Screen name="experiencia/nueva" />
           <Stack.Screen name="experiencia/[id]" />

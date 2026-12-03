@@ -51,6 +51,18 @@ export const colors = {
   expDanger: ADMIN_DANGER,
   expDangerBorder: ADMIN_DANGER_BORDER,
 
+  // Perfil (man perfil, opción 1, con el acento azul del panel)
+  perfBackground: '#08090B',
+  perfBar: '#0E1014',
+  perfRule: '#1B1E24',
+  perfText: '#E4E6EA',
+  perfTextSoft: '#B7BCC5',
+  perfTextMuted: '#7A808A',
+  perfAccent: ADMIN_ACCENT,
+  perfAccentBorder: '#23406F',
+  perfDanger: ADMIN_DANGER,
+  perfDangerBorder: ADMIN_DANGER_BORDER,
+
   // Logo
   brandWhite: '#FFFFFF',
   brandBlack: '#000000',

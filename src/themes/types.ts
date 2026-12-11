@@ -1,3 +1,4 @@
+import type { ComponentType, ReactNode } from 'react';
 import type { ImageSourcePropType } from 'react-native';
 
 /** Contrato común de los templates de la web pública. */
@@ -10,4 +11,6 @@ export interface Template {
   descripcion: string | null;
   /** Captura de la web con este template. null = todavía sin diseño. */
   preview: ImageSourcePropType | null;
+  /** Contenedor raíz de la web pública: pone el fondo del template. */
+  Pagina: ComponentType<{ children?: ReactNode }>;
 }

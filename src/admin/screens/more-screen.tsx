@@ -11,13 +11,16 @@ import { clearSession } from '@/features/auth/secure-session';
 import { useAppDispatch } from '@/store/hooks';
 
 /** Secciones del back que no entran en la barra. Todavía sin pantalla. */
-const SECTIONS = ['experiencia', 'perfil', 'estudios', 'archivos', 'logs'] as const;
+const SECTIONS = ['experiencia', 'perfil', 'estudios', 'archivos', 'logs', 'preferencias'] as const;
 
 /** Las secciones que ya tienen pantalla. */
-const ROUTES: Partial<Record<(typeof SECTIONS)[number], '/admin/experiencia' | '/admin/perfil' | '/admin/logs'>> = {
+const ROUTES: Partial<
+  Record<(typeof SECTIONS)[number], '/admin/experiencia' | '/admin/perfil' | '/admin/logs' | '/admin/preferencias'>
+> = {
   experiencia: '/admin/experiencia',
   perfil: '/admin/perfil',
   logs: '/admin/logs',
+  preferencias: '/admin/preferencias',
 };
 
 export function MoreScreen() {

@@ -63,6 +63,32 @@ export const colors = {
   perfDanger: ADMIN_DANGER,
   perfDangerBorder: ADMIN_DANGER_BORDER,
 
+  // Blog (lector, opción 1, con el acento azul del panel)
+  blogBackground: '#0A0B0D',
+  blogBar: '#121419',
+  blogRule: '#1E2128',
+  blogRuleStrong: '#2E323B',
+  blogText: '#ECEDEF',
+  blogTextSoft: '#BEC2CA',
+  blogTextMuted: '#80858F',
+  blogAccent: ADMIN_ACCENT,
+  blogAccentBorder: '#23406F',
+  blogDanger: ADMIN_DANGER,
+  blogDangerBorder: ADMIN_DANGER_BORDER,
+
+  // Preferencias (tarjetas con vista previa, opción 2)
+  prefBackground: '#0E0F11',
+  prefCard: '#16181C',
+  prefBorder: '#262930',
+  prefStripe: '#1D2025',
+  prefText: '#F0F1F3',
+  prefTextSoft: '#C9CCD2',
+  prefTextMuted: '#8A8F99',
+  prefAccent: ADMIN_ACCENT,
+  prefAccentBorder: '#23406F',
+  prefOverlay: 'rgba(0, 0, 0, 0.66)',
+  prefDanger: ADMIN_DANGER,
+
   // Logo
   brandWhite: '#FFFFFF',
   brandBlack: '#000000',

@@ -39,11 +39,14 @@ function AdminStack() {
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="logs" />
           <Stack.Screen name="perfil" />
+          <Stack.Screen name="preferencias" />
           <Stack.Screen name="experiencia/index" />
           <Stack.Screen name="experiencia/nueva" />
           <Stack.Screen name="experiencia/[id]" />
           <Stack.Screen name="proyectos/nuevo" />
           <Stack.Screen name="proyectos/[id]" />
+          <Stack.Screen name="blog/nueva" />
+          <Stack.Screen name="blog/[id]" />
         </Stack.Protected>
       </Stack>
     </GestureHandlerRootView>

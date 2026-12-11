@@ -1,6 +1,6 @@
 import { authApi } from '@/features/auth/authApi';
 
-// Tipos de docs/PERFIL.md (sección 4), solo la vista del panel. `vista` queda afuera.
+// Tipos de docs/PERFIL.md (sección 4), solo la vista del panel. `vista` se cambia aparte, con updateVista.
 
 export const MODALIDADES = ['remoto', 'hibrido', 'presencial'] as const;
 export const TIPOS_RED = ['github', 'linkedin', 'behance', 'dribbble', 'instagram', 'x', 'youtube', 'sitio', 'otra'] as const;
@@ -121,6 +121,8 @@ export interface Perfil {
   datosCuriosos: DatoCurioso[];
   foto: Foto | null;
   cv: Cv | null;
+  /** Id del template de la web pública. null = el de por defecto del front */
+  vista: string | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -195,7 +197,22 @@ export const perfilApi = authApi.injectEndpoints({
         }
       },
     }),
+
+    /** Cambia solo el template de la web pública. 404 si el perfil todavía no existe. */
+    updateVista: build.mutation<Perfil, string>({
+      query: (vista) => ({ url: '/perfil', method: 'PATCH', body: { vista } }),
+      transformResponse: (response: ApiResponse<PerfilData>) => response.data.perfil,
+      async onQueryStarted(_vista, { dispatch, queryFulfilled }) {
+        try {
+          const { data } = await queryFulfilled;
+          dispatch(perfilApi.util.upsertQueryData('getPerfil', undefined, data));
+        } catch {
+          // El error lo muestra la pantalla con unwrap().
+        }
+      },
+    }),
   }),
 });
 
-export const { useGetPerfilQuery, useSavePerfilMutation, useUpdatePerfilMutation } = perfilApi;
+export const { useGetPerfilQuery, useSavePerfilMutation, useUpdatePerfilMutation, useUpdateVistaMutation } =
+  perfilApi;
